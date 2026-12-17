@@ -1,0 +1,35 @@
+[
+  {
+    "trace": "4bb362d3dd254c5e88b8416d53b604ce",
+    "span": "570a6d74b7164cbd",
+    "parent": "",
+    "svc": "gateway",
+    "method": "POST",
+    "path": "/pembayaran",
+    "start": 1797220845.8272848,
+    "ms": 72.87407500007248,
+    "status": 201
+  },
+  {
+    "trace": "4bb362d3dd254c5e88b8416d53b604ce",
+    "span": "4d9a4853685141ec",
+    "parent": "570a6d74b7164cbd",
+    "svc": "pembayaran",
+    "method": "POST",
+    "path": "/pembayaran",
+    "start": 1797220845.8488123,
+    "ms": 49.360041999989335,
+    "status": 201
+  },
+  {
+    "trace": "4bb362d3dd254c5e88b8416d53b604ce",
+    "span": "f683c46aaf4a4b39",
+    "parent": "4d9a4853685141ec",
+    "svc": "pesanan",
+    "method": "GET",
+    "path": "/pesanan/1",
+    "start": 1797220845.8938363,
+    "ms": 1.6138030000547587,
+    "status": 200
+  }
+]

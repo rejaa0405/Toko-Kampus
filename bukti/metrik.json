@@ -1,0 +1,99 @@
+{
+  "metrik": {
+    "total": 8,
+    "sukses": 4,
+    "ditolak": 4,
+    "galat": 0,
+    "rerata_ms": 35.3
+  },
+  "traces": [
+    {
+      "trace": "c464d8598346440e9c04d05af0813b30",
+      "span": "81c578c385674aeb",
+      "parent": "",
+      "svc": "gateway",
+      "method": "GET",
+      "path": "/pesanan/1",
+      "start": 1797220845.9401915,
+      "ms": 12.232480000079704,
+      "status": 401
+    },
+    {
+      "trace": "34a717901fe74c5d8cafe15b0c470b49",
+      "span": "c5edef3eda084b02",
+      "parent": "",
+      "svc": "gateway",
+      "method": "PUT",
+      "path": "/pembayaran/1/status",
+      "start": 1797220845.9099426,
+      "ms": 19.606338000016876,
+      "status": 401
+    },
+    {
+      "trace": "4bb362d3dd254c5e88b8416d53b604ce",
+      "span": "570a6d74b7164cbd",
+      "parent": "",
+      "svc": "gateway",
+      "method": "POST",
+      "path": "/pembayaran",
+      "start": 1797220845.8272848,
+      "ms": 72.87407500007248,
+      "status": 201
+    },
+    {
+      "trace": "b0e90ac9c78c4dd8954f3d7f9b1f889d",
+      "span": "4bbf688393d346b2",
+      "parent": "",
+      "svc": "gateway",
+      "method": "GET",
+      "path": "/pesanan/-1",
+      "start": 1797220845.8016963,
+      "ms": 14.172120000012,
+      "status": 404
+    },
+    {
+      "trace": "130d7ea9de0a46a786fba6ec789d6cbf",
+      "span": "f77420acef844258",
+      "parent": "",
+      "svc": "gateway",
+      "method": "POST",
+      "path": "/pesanan",
+      "start": 1797220845.726322,
+      "ms": 64.73035900000923,
+      "status": 201
+    },
+    {
+      "trace": "fb7615dea33847fd8b302c27217fe10b",
+      "span": "8bd2625c851649a4",
+      "parent": "",
+      "svc": "gateway",
+      "method": "GET",
+      "path": "/produk/-1",
+      "start": 1797220845.684463,
+      "ms": 28.2035550000046,
+      "status": 404
+    },
+    {
+      "trace": "ea89dfbff8234354ba56bcbdcad8194e",
+      "span": "c96918438c614d37",
+      "parent": "",
+      "svc": "gateway",
+      "method": "POST",
+      "path": "/produk",
+      "start": 1797220845.6562479,
+      "ms": 17.03587199995127,
+      "status": 201
+    },
+    {
+      "trace": "54ed0c76bf014467a8797cff9b9ba946",
+      "span": "48c27c500afc441b",
+      "parent": "",
+      "svc": "gateway",
+      "method": "GET",
+      "path": "/produk",
+      "start": 1797220845.586039,
+      "ms": 53.43952100008664,
+      "status": 200
+    }
+  ]
+}

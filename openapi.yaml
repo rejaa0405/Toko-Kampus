@@ -1,0 +1,862 @@
+openapi: 3.0.3
+info:
+  title: Toko Alat Tulis Kampus
+  version: 1.0.0
+  description: Semua operasi diakses melalui API Gateway. Harga dan nominal dalam
+    rupiah.
+servers:
+- url: http://127.0.0.1:8000
+paths:
+  /produk:
+    get:
+      summary: Daftar produk
+      operationId: products_produk_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: '#/components/schemas/Product'
+                type: array
+                title: Response Products Produk Get
+        '502':
+          description: Service tujuan gagal dihubungi atau dibaca.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      tags:
+      - Katalog Produk
+    post:
+      summary: Tambah produk
+      operationId: add_product_produk_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductIn'
+            example:
+              nama: Buku Tulis
+              harga: 12000
+        required: true
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+        '502':
+          description: Service tujuan gagal dihubungi atau dibaca.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      tags:
+      - Katalog Produk
+  /produk/{id}:
+    get:
+      summary: Detail produk
+      operationId: product_produk__id__get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+        '404':
+          description: Entitas atau referensi tidak ditemukan.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '502':
+          description: Service tujuan gagal dihubungi atau dibaca.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      tags:
+      - Katalog Produk
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Id
+    put:
+      summary: Ganti data produk
+      operationId: replace_product_produk__id__put
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductIn'
+            example:
+              nama: Buku Tulis
+              harga: 12000
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+        '404':
+          description: Entitas atau referensi tidak ditemukan.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '502':
+          description: Service tujuan gagal dihubungi atau dibaca.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      tags:
+      - Katalog Produk
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Id
+    delete:
+      summary: Hapus produk
+      operationId: delete_product_produk__id__delete
+      responses:
+        '204':
+          description: Successful Response
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+        '404':
+          description: Entitas atau referensi tidak ditemukan.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '502':
+          description: Service tujuan gagal dihubungi atau dibaca.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      tags:
+      - Katalog Produk
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Id
+  /pesanan:
+    post:
+      summary: Buat pesanan
+      operationId: place_order_pesanan_post
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OrderIn'
+            example:
+              produk_id: 1
+              jumlah: 2
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+        '401':
+          description: JWT wajib, tidak valid, atau kedaluwarsa.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Entitas atau referensi tidak ditemukan.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '502':
+          description: Service tujuan gagal dihubungi atau dibaca.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      tags:
+      - Pesanan
+      security:
+      - bearerAuth: []
+    get:
+      summary: Daftar pesanan
+      operationId: list_orders_pesanan_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Order'
+                title: Response List Orders Pesanan Get
+        '401':
+          description: JWT wajib, tidak valid, atau kedaluwarsa.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '502':
+          description: Service tujuan gagal dihubungi atau dibaca.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      tags:
+      - Pesanan
+      security:
+      - bearerAuth: []
+  /pesanan/{id}:
+    get:
+      summary: Detail pesanan
+      operationId: get_order_pesanan__id__get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+        '401':
+          description: JWT wajib, tidak valid, atau kedaluwarsa.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Entitas atau referensi tidak ditemukan.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '502':
+          description: Service tujuan gagal dihubungi atau dibaca.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      tags:
+      - Pesanan
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Id
+      security:
+      - bearerAuth: []
+  /pesanan/{id}/item:
+    get:
+      summary: Lihat item pesanan
+      operationId: get_item_pesanan__id__item_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Item'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+        '401':
+          description: JWT wajib, tidak valid, atau kedaluwarsa.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Entitas atau referensi tidak ditemukan.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '502':
+          description: Service tujuan gagal dihubungi atau dibaca.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      tags:
+      - Pesanan
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Id
+      security:
+      - bearerAuth: []
+  /pesanan/{id}/catatan:
+    patch:
+      summary: Ubah catatan
+      operationId: edit_note_pesanan__id__catatan_patch
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Note'
+            example:
+              catatan: Ambil setelah kuliah
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+        '401':
+          description: JWT wajib, tidak valid, atau kedaluwarsa.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Entitas atau referensi tidak ditemukan.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '502':
+          description: Service tujuan gagal dihubungi atau dibaca.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      tags:
+      - Pesanan
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Id
+      security:
+      - bearerAuth: []
+  /pembayaran:
+    post:
+      summary: Buat pembayaran
+      operationId: make_payment_pembayaran_post
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PaymentIn'
+            example:
+              pesanan_id: 1
+              metode: transfer
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payment'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+        '401':
+          description: JWT wajib, tidak valid, atau kedaluwarsa.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Entitas atau referensi tidak ditemukan.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Pesanan sudah memiliki pembayaran.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '502':
+          description: Service tujuan gagal dihubungi atau dibaca.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      tags:
+      - Pembayaran
+      security:
+      - bearerAuth: []
+    get:
+      summary: Daftar pembayaran
+      operationId: list_payments_pembayaran_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Payment'
+                title: Response List Payments Pembayaran Get
+        '401':
+          description: JWT wajib, tidak valid, atau kedaluwarsa.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '502':
+          description: Service tujuan gagal dihubungi atau dibaca.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      tags:
+      - Pembayaran
+      security:
+      - bearerAuth: []
+  /pembayaran/{id}:
+    get:
+      summary: Detail pembayaran
+      operationId: get_payment_pembayaran__id__get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payment'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+        '401':
+          description: JWT wajib, tidak valid, atau kedaluwarsa.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Entitas atau referensi tidak ditemukan.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '502':
+          description: Service tujuan gagal dihubungi atau dibaca.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      tags:
+      - Pembayaran
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Id
+      security:
+      - bearerAuth: []
+  /pembayaran/{id}/status:
+    get:
+      summary: Lihat status
+      operationId: get_status_pembayaran__id__status_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentStatus'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+        '401':
+          description: JWT wajib, tidak valid, atau kedaluwarsa.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Entitas atau referensi tidak ditemukan.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '502':
+          description: Service tujuan gagal dihubungi atau dibaca.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      tags:
+      - Pembayaran
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Id
+      security:
+      - bearerAuth: []
+    put:
+      summary: Ubah status
+      operationId: change_status_pembayaran__id__status_put
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PaymentStatus'
+            example:
+              status: lunas
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payment'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+        '401':
+          description: JWT wajib, tidak valid, atau kedaluwarsa.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Entitas atau referensi tidak ditemukan.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '502':
+          description: Service tujuan gagal dihubungi atau dibaca.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      tags:
+      - Pembayaran
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Id
+      security:
+      - bearerAuth: []
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    Error:
+      type: object
+      required:
+      - detail
+      properties:
+        detail:
+          type: string
+    HTTPValidationError:
+      properties:
+        detail:
+          items:
+            $ref: '#/components/schemas/ValidationError'
+          type: array
+          title: Detail
+      type: object
+      title: HTTPValidationError
+    Product:
+      properties:
+        nama:
+          type: string
+          maxLength: 100
+          minLength: 1
+          pattern: \S
+          title: Nama
+        harga:
+          type: integer
+          maximum: 100000000.0
+          minimum: 1.0
+          title: Harga
+        id:
+          type: integer
+          title: Id
+      additionalProperties: false
+      type: object
+      required:
+      - nama
+      - harga
+      - id
+      title: Product
+    ProductIn:
+      properties:
+        nama:
+          type: string
+          maxLength: 100
+          minLength: 1
+          pattern: \S
+          title: Nama
+        harga:
+          type: integer
+          maximum: 100000000.0
+          minimum: 1.0
+          title: Harga
+      additionalProperties: false
+      type: object
+      required:
+      - nama
+      - harga
+      title: ProductIn
+    ValidationError:
+      properties:
+        loc:
+          items:
+            anyOf:
+            - type: string
+            - type: integer
+          type: array
+          title: Location
+        msg:
+          type: string
+          title: Message
+        type:
+          type: string
+          title: Error Type
+        input:
+          title: Input
+        ctx:
+          type: object
+          title: Context
+      type: object
+      required:
+      - loc
+      - msg
+      - type
+      title: ValidationError
+    Item:
+      properties:
+        produk_id:
+          type: integer
+          title: Produk Id
+        jumlah:
+          type: integer
+          title: Jumlah
+        harga_satuan:
+          type: integer
+          title: Harga Satuan
+      additionalProperties: false
+      type: object
+      required:
+      - produk_id
+      - jumlah
+      - harga_satuan
+      title: Item
+    Note:
+      properties:
+        catatan:
+          type: string
+          maxLength: 250
+          title: Catatan
+      additionalProperties: false
+      type: object
+      required:
+      - catatan
+      title: Note
+    Order:
+      properties:
+        id:
+          type: integer
+          title: Id
+        pemilik:
+          type: string
+          title: Pemilik
+        total:
+          type: integer
+          title: Total
+        catatan:
+          type: string
+          title: Catatan
+        item:
+          $ref: '#/components/schemas/Item'
+      additionalProperties: false
+      type: object
+      required:
+      - id
+      - pemilik
+      - total
+      - catatan
+      - item
+      title: Order
+    OrderIn:
+      properties:
+        produk_id:
+          type: integer
+          minimum: 1.0
+          title: Produk Id
+        jumlah:
+          type: integer
+          maximum: 1000.0
+          minimum: 1.0
+          title: Jumlah
+      additionalProperties: false
+      type: object
+      required:
+      - produk_id
+      - jumlah
+      title: OrderIn
+    Payment:
+      properties:
+        status:
+          type: string
+          enum:
+          - menunggu
+          - lunas
+          title: Status
+        pesanan_id:
+          type: integer
+          minimum: 1.0
+          title: Pesanan Id
+        metode:
+          type: string
+          enum:
+          - transfer
+          - tunai
+          title: Metode
+        id:
+          type: integer
+          title: Id
+        nominal:
+          type: integer
+          title: Nominal
+        pemilik:
+          type: string
+          title: Pemilik
+      additionalProperties: false
+      type: object
+      required:
+      - status
+      - pesanan_id
+      - metode
+      - id
+      - nominal
+      - pemilik
+      title: Payment
+    PaymentIn:
+      properties:
+        pesanan_id:
+          type: integer
+          minimum: 1.0
+          title: Pesanan Id
+        metode:
+          type: string
+          enum:
+          - transfer
+          - tunai
+          title: Metode
+      additionalProperties: false
+      type: object
+      required:
+      - pesanan_id
+      - metode
+      title: PaymentIn
+    PaymentStatus:
+      properties:
+        status:
+          type: string
+          enum:
+          - menunggu
+          - lunas
+          title: Status
+      additionalProperties: false
+      type: object
+      required:
+      - status
+      title: PaymentStatus

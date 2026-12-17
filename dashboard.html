@@ -1,0 +1,13 @@
+<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Observability · Toko Kampus</title><style>
+*{box-sizing:border-box}body{background:#eff3f4;color:#16333a;font:16px sans-serif;margin:0}main{max-width:1120px;margin:auto;padding:28px}
+h1{font-size:34px;line-height:1.15;margin:4px 0 18px}.brand{font-weight:700;color:#176758}
+section{margin-top:15px;background:white;border:1px solid #d1e0df;border-radius:12px;padding:18px}h2{font-size:21px;margin:0 0 10px}
+.cards{border-spacing:5px;width:100%;table-layout:fixed}.cards td{background:#104a48;color:#fff;border-radius:8px;padding:11px;vertical-align:top;font-size:13px}.cards strong{display:block;font-size:28px;margin-top:4px}
+select,button{padding:6px;max-width:100%}.rows{border-collapse:collapse;width:100%;margin-top:10px}.rows td,.rows th{padding:8px;text-align:left;border-bottom:1px solid #dde7e6}code{overflow-wrap:anywhere}.scroll{overflow:auto}small{color:#436365}
+@media(max-width:670px){.cards,.cards tbody,.cards tr,.cards td{display:block}.cards td{margin-bottom:4px}.cards strong{display:inline;margin-left:10px}}
+@page{size:1100px 475px;margin:0}@media print{form{display:none}}
+</style><main><div class="brand">TOKO KAMPUS</div><h1>Observability API Gateway</h1><table class="cards"><tr>$cards</tr></table>
+<section><h2>Perjalanan satu request</h2><form method="get" action="/dashboard"><label for="choice">Pilih request </label><select name="trace" id="choice">$options</select> <button>Tampilkan</button></form>
+<p>Trace ID <code>$trace</code></p><div class="scroll"><table class="rows"><thead><tr><th>Service</th><th>Pemanggil</th><th>Request</th><th>HTTP</th><th>Durasi</th></tr></thead><tbody>$rows</tbody></table></div></section>
+<p><small>Metrik mencakup seluruh request bisnis melalui gateway sejak basis data telemetri dibuat. Muat ulang untuk memperbarui.</small></p></main></html>

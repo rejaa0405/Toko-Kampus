@@ -1,0 +1,103 @@
+[
+  {
+    "no": 1,
+    "method": "GET",
+    "path": "/produk",
+    "expected": 200,
+    "actual": 200,
+    "trace": "54ed0c76bf014467a8797cff9b9ba946",
+    "response": []
+  },
+  {
+    "no": 2,
+    "method": "POST",
+    "path": "/produk",
+    "expected": 201,
+    "actual": 201,
+    "trace": "ea89dfbff8234354ba56bcbdcad8194e",
+    "response": {
+      "nama": "Buku Tulis",
+      "harga": 12000,
+      "id": 1
+    }
+  },
+  {
+    "no": 3,
+    "method": "GET",
+    "path": "/produk/-1",
+    "expected": 404,
+    "actual": 404,
+    "trace": "fb7615dea33847fd8b302c27217fe10b",
+    "response": {
+      "detail": "Data tidak ditemukan"
+    }
+  },
+  {
+    "no": 4,
+    "method": "POST",
+    "path": "/pesanan",
+    "expected": 201,
+    "actual": 201,
+    "trace": "130d7ea9de0a46a786fba6ec789d6cbf",
+    "response": {
+      "id": 1,
+      "pemilik": "mahasiswa-demo",
+      "total": 24000,
+      "catatan": "",
+      "item": {
+        "produk_id": 1,
+        "jumlah": 2,
+        "harga_satuan": 12000
+      }
+    }
+  },
+  {
+    "no": 5,
+    "method": "GET",
+    "path": "/pesanan/-1",
+    "expected": 404,
+    "actual": 404,
+    "trace": "b0e90ac9c78c4dd8954f3d7f9b1f889d",
+    "response": {
+      "detail": "Data tidak ditemukan"
+    }
+  },
+  {
+    "no": 6,
+    "method": "POST",
+    "path": "/pembayaran",
+    "expected": 201,
+    "actual": 201,
+    "trace": "4bb362d3dd254c5e88b8416d53b604ce",
+    "response": {
+      "status": "menunggu",
+      "pesanan_id": 1,
+      "metode": "transfer",
+      "id": 1,
+      "nominal": 24000,
+      "pemilik": "mahasiswa-demo"
+    }
+  },
+  {
+    "no": 7,
+    "method": "PUT",
+    "path": "/pembayaran/1/status",
+    "expected": 401,
+    "actual": 401,
+    "trace": "34a717901fe74c5d8cafe15b0c470b49",
+    "response": {
+      "detail": "Token kedaluwarsa"
+    }
+  },
+  {
+    "no": 8,
+    "method": "GET",
+    "path": "/pesanan/1",
+    "expected": 401,
+    "actual": 401,
+    "trace": "c464d8598346440e9c04d05af0813b30",
+    "response": {
+      "detail": "Token diperlukan"
+    }
+  }
+]
